@@ -247,6 +247,16 @@ This is negligible — an idle AudioContext consumes no CPU and minimal memory (
 3. **Content** — Add a `case` for the new tweak in the `chrome.runtime.onMessage` listener in `extension/content.js`
 4. **Routing** — Insert the new `AudioNode` in the wet chain in `setupChain()`; the per‑group bypass state and global `activeCount` crossfade are handled automatically
 
+## Release Verification
+
+Release ZIPs carry a signed [artifact attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations) that ties the download to this repository and the workflow that built it:
+
+```bash
+gh attestation verify koalasound-v0.6.zip -R Shik3i/KoalaSound
+```
+
+Older releases were published without an attestation.
+
 ## License
 
 [MIT](LICENSE) © 2026 KoalaDev

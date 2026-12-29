@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -28,6 +30,11 @@ jobs:
           cd extension
           VERSION="${{ github.ref_name }}"
           zip -r "../koalasound-${VERSION}.zip" . -x "icons/icon.svg"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: koalasound-*.zip
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
